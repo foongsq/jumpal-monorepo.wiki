@@ -1,1 +1,14 @@
-Welcome to the jumpal-monorepo wiki!
+# Developer's Guide
+* To run the front end locally: `npm run start`
+* To build front end: `npm run build`
+* To deploy on firebase: `firebase deploy`
+
+# Infrastructure
+## Technological stack
+![Technological stack](https://github.com/foongsq/Jumpal/blob/281b8aca36b99b8e8fbe04899c8e8fc631390cd9/docs/images/tech_stack.png)
+
+# Timeline
+- **MVP:** Jul-Aug 2020 (~2 months)
+- **Revamp 1:** Jun-Aug 2021 (~2 months)
+- **Revamp 2:** Dec 2021 (~2 weeks)
+
