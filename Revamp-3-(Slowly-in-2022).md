@@ -1,0 +1,2 @@
+## Purpose
+This revamp was focused on improving code quality, readability and reusability of components. I also completed revamping the UI of profile and freestyle pages, which was leftover work from the second revamp.
