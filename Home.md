@@ -1,3 +1,5 @@
+# Product Link (WIP): https://jumpal-27f91.web.app/home
+
 # Developer's Guide
 * To run the front end locally: `npm run start`
 * To build front end: `npm run build`
@@ -11,4 +13,4 @@
 - **MVP:** Jul-Aug 2020 (~2 months)
 - **Revamp 1:** Jun-Aug 2021 (~2 months)
 - **Revamp 2:** Dec 2021 (~2 weeks)
-
+- **Revamp 3:** Ongoing in 2022
