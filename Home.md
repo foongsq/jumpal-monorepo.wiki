@@ -1,5 +1,4 @@
-## Product Link (WIP): 
-[Jumpal](https://jumpal-27f91.web.app/home)
+**Product Link (WIP):** [Jumpal](https://jumpal-27f91.web.app/home)
 
 # Developer's Guide
 * To run the front end locally: `npm run start`
