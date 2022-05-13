@@ -1,2 +1,112 @@
 ## Purpose
 This revamp was focused on improving code quality, readability and reusability of components. I also completed revamping the UI of profile and freestyle pages, which was leftover work from the second revamp.
+
+## Leftover UI revamp:
+### Freestyle pages
+<img width="400" alt="image" src="https://user-images.githubusercontent.com/65641198/168234444-9aff7c47-3fbe-47d4-9a13-afe66d0a7434.png">
+
+### Profile page
+
+## Added new shared UI components
+### JumpalSpinnerWrapper
+
+Wraps code into a wrapper which renders a spinner if `loading` variable is set to true and renders children otherwise.
+
+Original code to achieve such functionality: 
+
+```
+if (loading) {
+  return <Spinner />;
+} else {
+  return <div>...</div>;
+}
+```
+
+New code (using JumpalSpinnerWrapper):
+
+This way, we can reduce levels of nesting and also keep the jsx code shorter and cleaner.
+```
+<JumpalSpinnerWrapper loading={loading}>
+  <div> ... </div>
+</JumpalSpinnerWrapper>
+```
+
+### JumpalPossiblyEmpty
+
+Wraps code into a wrapper which displays children if `isPopulated` variable is true and displays a message otherwise.
+
+Original code to achieve such functionality: 
+
+```
+if (isPopulated) {
+  return <div>...</div>;
+} else {
+  return <p>No personal best record, add new record above.</p>
+}
+```
+
+New code (using JumpalPossiblyEmpty):
+
+This way, we can reduce levels of nesting and also keep the jsx code shorter and cleaner.
+```
+<JumpalPossiblyEmpty
+  isPopulated={isDataPopulated(data)}
+  msg="No personal best record, add new record above."
+>
+  <div> ... </div>
+</JumpalPossiblyEmpty>
+```
+
+## Abstracted Firebase interactions into hooks
+Previously, all the Firebase interactions was done within the frontend components itself, leading to components that violate the Single Responsibility Principle. This also resulted in high coupling, and made it hard to update the code.
+
+I have now abstracted these functions and logic into custom hooks such as `usePbDb` which manages interactions with personal best records in the database, and `useAuth` which manages user authentication.
+
+## Abstracted messages into `constants.js`
+
+Originally, error messages and feedback messages were interspersed throughout the codebase, making it hard to standardize them. Now, they are all contained within a single file. Since we can view them all at a glance, we can standardize and edit them easily.
+
+```
+export const messages = {
+  PB_NOT_SIGNED_IN: 'Please sign in to see your personal bests.',
+  SD_NOT_SIGNED_IN: 'Please sign in to see your speed data.',
+  SKILL_NOT_SIGNED_IN: 'Please sign in to see your freestyle skills.',
+  IG_NOT_SIGNED_IN: 'Please sign in to see your Instagram inspiration.',
+  NOTLEARNT_SKILLS_EMPTY: 'No skills to learn... Add some above!',
+  LEARNT_SKILLS_EMPTY: 'Have not learnt any skills, jiayou!',
+  SD_EMPTY: 'Nothing to display, start by entering a new speed record above.',
+  PB_EMPTY: 'Nothing to display, start by entering a new personal best above.',
+  SKILLS_EMPTY: 'Nothing to display, start by adding some skills above.',
+  IG_EMPTY: 'Nothing to display, start by adding some posts above.',
+};
+```
+
+## Abstracted utility functions into `utils.js`
+
+In the beginning, I did not abstract these functions out of the react components, since the functions are only being used by one component. However, these functions started to clutter up the components, making the code less readable. Hence I decided to abstract them out.
+
+## Clean up imports
+I consolidated exports from the shared UI components into 1 `index.js` file, and exported them together. This makes it such that I don't have to import each component individually from each file, and can simply import them all at once.
+
+index.js
+
+```
+import JumpalAlertFeedback, { alertSeverity } from './JumpalAlertFeedback';
+import JumpalButton from './JumpalButton';
+import JumpalErrorText from './JumpalErrorText';
+import JumpalPossiblyEmpty from './JumpalPossiblyEmpty';
+import JumpalSpinnerWrapper from './JumpalSpinnerWrapper';
+import JumpalToggleButtons from './JumpalToggleButtons';
+
+export {
+  JumpalAlertFeedback,
+  alertSeverity,
+  JumpalButton,
+  JumpalErrorText,
+  JumpalPossiblyEmpty,
+  JumpalSpinnerWrapper,
+  JumpalToggleButtons,
+};
+```
+
+## (WIP) Centralising Toasts
