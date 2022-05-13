@@ -7,6 +7,10 @@ This revamp was focused on improving code quality, readability and reusability o
 
 ### Profile page
 
+## Set up automatic linter using ESLint to enforce code quality
+
+I set up automatic linting (lints on each save) for javascript to ensure that the code written adheres to conventional coding standards. 
+
 ## Added new shared UI components
 ### JumpalSpinnerWrapper
 
