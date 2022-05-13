@@ -66,6 +66,35 @@ Previously, all the Firebase interactions was done within the frontend component
 
 I have now abstracted these functions and logic into custom hooks such as `usePbDb` which manages interactions with personal best records in the database, and `useAuth` which manages user authentication.
 
+### Use of useContext to prevent prop drilling of callbacks
+
+Created a context wrapper to store all the functions from the hook so that it can be accessed from different components in different hierarchy levels. This is because for firebase to update properly, we can only use 1 instance of the hook. Hence to prevent having to pass down callbacks many levels, we can set up a context to allow children components to access the functions directly.
+
+```
+const SkillsApi = createContext(null);
+
+function SkillList() {
+  const [sl, loading, getSl, getSkill, addSkill, delSkill, updateSkill] = useSlDb();
+
+  const api = { getSl, getSkill, addSkill, delSkill, updateSkill };
+
+  return (
+    <SkillsApi.Provider value={api}>
+      ...
+    </SkillsApi.Provider>
+  );
+}
+
+function SkillCollapsible(props) {
+  const api = useContext(SkillsApi);
+
+  const handleDelete = async () => {
+    await api.delSkill(id);
+  };
+  ...
+}
+```
+
 ## Abstracted messages into `constants.js`
 
 Originally, error messages and feedback messages were interspersed throughout the codebase, making it hard to standardize them. Now, they are all contained within a single file. Since we can view them all at a glance, we can standardize and edit them easily.
