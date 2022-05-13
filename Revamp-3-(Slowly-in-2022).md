@@ -142,4 +142,67 @@ export {
 };
 ```
 
-## (WIP) Centralising Toasts
+## Centralising Toasts
+
+In Jumpal, Toasts were used in sending feedback to users about statuses of actions (i.e deletion success, error during edit). However, I found that inserting these Toasts manually into the DOM cluttered up the DOM and the state of the components, even after I tried abstracting out as much logic as I could. Hence I decided to render the Toasts outside of the DOM by using [React Portals](https://reactjs.org/docs/portals.html) to create a portal to render the Toast on a separate DOM. I also created a `useJumpalToast` hook to make the Toast as easy to trigger as possible.
+
+**Original code to render Toasts (aka. Alerts):**
+```
+function NewSkillModal() {
+  const [success, setSuccess] = useState(null);
+  const [warn, setWarn] = useState(null);
+  const [error, setError] = useState(null);
+...
+  const submitEntry = async (event) => {
+    if (!isValid) {
+      setError('Invalid skill name, please try again.');
+      ...
+    }
+    if (success) {
+      setSuccess('New skill saved successfully!');
+    }
+  };
+
+ return (
+    <div>
+      <JumpalAlertFeedback
+        msg={success}
+        severity={alertSeverity.SUCCESS}
+        onClose={() => setSuccess(null)}
+        global
+      />
+      <JumpalAlertFeedback
+        msg={warn}
+        severity={alertSeverity.WARN}
+        onClose={() => setWarn(null)}
+        global
+      />
+      <JumpalAlertFeedback
+        msg={error}
+        severity={alertSeverity.ERROR}
+        onClose={() => setError(null)}
+      />
+      ...
+}
+``` 
+
+**New code to render Toasts:**
+```
+function NewSkillModal() {
+  const Toast = useJumpalToast();
+
+  const submitEntry = async (event) => {
+    if (!isValid) {
+      Toast.error('Invalid skill name, please try again.');
+      ...
+    }
+    if (success) {
+      Toast.success('New skill saved successfully!');
+    }
+  };
+  ...
+}
+```
+
+
+[Reference](https://medium.com/@aibolkussain/creating-toast-api-with-react-hooks-94e454379632)
