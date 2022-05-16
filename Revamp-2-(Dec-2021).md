@@ -12,9 +12,13 @@ React bootstrap has limited color customization functionality which makes it har
 Some bug with usage of firebase authentication was causing some jank in the loading of the pages. This problem also caused the behaviour of the site to be rather indeterministic. This problem was fixed in this revamp.
 
 ## Add spinners to allow pages to load before trying to render data
-![ezgif com-gif-maker](https://user-images.githubusercontent.com/65641198/168568156-00dec583-993e-422b-af7c-a0a807ed0d42.gif)
+![spinner demo](https://user-images.githubusercontent.com/65641198/168568156-00dec583-993e-422b-af7c-a0a807ed0d42.gif)
 
 I wrapped some components into spinners to make sure not to render the component with incomplete data.
+
+## Result of UI revamp
+![ui revamp result demo](https://user-images.githubusercontent.com/65641198/168570295-4e25360e-d346-49b7-8d45-db9a55c8b1fc.gif)
+
 
 ## Reflections after revamp
 Areas for improvement:
