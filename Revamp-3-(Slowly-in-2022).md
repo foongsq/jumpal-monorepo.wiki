@@ -143,7 +143,7 @@ export {
 };
 ```
 
-## Centralising Toasts
+## useJumpalToast() hook
 
 In Jumpal, Toasts were used in sending feedback to users about statuses of actions (i.e deletion success, error during edit). However, I found that inserting these Toasts manually into the DOM cluttered up the DOM and the state of the components, even after I tried abstracting out as much logic as I could. Hence I decided to render the Toasts outside of the DOM by using [React Portals](https://reactjs.org/docs/portals.html) to create a portal to render the Toast on a separate DOM. I also created a `useJumpalToast` hook to make the Toast as easy to trigger as possible.
 
@@ -204,6 +204,22 @@ function NewSkillModal() {
   ...
 }
 ```
-
-
 [Reference](https://medium.com/@aibolkussain/creating-toast-api-with-react-hooks-94e454379632)
+
+## useJumpalConfirm() hook
+
+Similar to the `useJumpalToast()` hook, I abstracted out the confirmation dialog modals into a hook which exposes a `confirm` api that renders a confirmation dialog across the screen. This is done so that the confirmation modals don't have to be inserted into the DOM of custom React elements. This is also to make it easier for us to integrate it with the API calls made.
+
+Sample usage of the hook:
+```
+  const handleDelete = async () => {
+    confirm({
+      title: 'Confirm deletion',
+      msg: 'Are you sure you want to delete this skill?',
+      onConfirm: async () => {
+        const res = await api.delSkill(id);
+        Toast.apiFeedback({ res, successMsg: messages.SKILL_DEL_SUCCESS });
+      },
+    });
+  };
+```
