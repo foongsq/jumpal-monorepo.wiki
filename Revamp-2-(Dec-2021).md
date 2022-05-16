@@ -9,8 +9,12 @@ React bootstrap uses some deprecated code that causes the components not to show
 React bootstrap has limited color customization functionality which makes it hard to differentiate the components from each other. This would impact the user experience and make it harder for them to figure out how to use Jumpal hence we decided to make the switch.
 
 ## Fix some async bug with fetching users
+Some bug with usage of firebase authentication was causing some jank in the loading of the pages. This problem also caused the behaviour of the site to be rather indeterministic. This problem was fixed in this revamp.
 
 ## Add spinners to allow pages to load before trying to render data
+![ezgif com-gif-maker](https://user-images.githubusercontent.com/65641198/168568156-00dec583-993e-422b-af7c-a0a807ed0d42.gif)
+
+I wrapped some components into spinners to make sure not to render the component with incomplete data.
 
 ## Reflections after revamp
 Areas for improvement:
