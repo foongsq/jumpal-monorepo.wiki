@@ -6,6 +6,7 @@ This revamp was focused on improving code quality, readability and reusability o
 <img width="400" alt="image" src="https://user-images.githubusercontent.com/65641198/168234444-9aff7c47-3fbe-47d4-9a13-afe66d0a7434.png">
 
 ### Profile page
+<img width="400" alt="image" src="https://user-images.githubusercontent.com/65641198/168547811-cb63de2d-9e4a-4da5-a550-ce7b62eed922.png">
 
 ## Set up automatic linter using ESLint to enforce code quality
 
