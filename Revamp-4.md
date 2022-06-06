@@ -1,7 +1,9 @@
 Goals for this revamp:
 
-- review database schema and design a ui-agnostic model
+- refactor css files to use emotion styled to combine all the view components together
 - abstract out business logic from react components using hooks (to be the controller)
+
+- review database schema and design a ui-agnostic model
 - abstract out the use of tables to be cleaner and less duplicate of code
 - abstract out the use of modals also
 - use a dataloader-like construct for organizing fetching of data.
@@ -13,4 +15,3 @@ Goals for this revamp:
 - add system testcases for frontend
 - firebase unit tests
 - add CICD pipeline for running tests and compiling before deploying to firebase
-- refactor css files to use emotion styled to combine all the view components together
