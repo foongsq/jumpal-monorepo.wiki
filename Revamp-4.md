@@ -12,3 +12,4 @@ Goals for this revamp:
 - abstract common ui components into ui package in monorepo
 - add system testcases for frontend
 - firebase unit tests
+- add CICD pipeline for running tests and compiling before deploying to firebase
