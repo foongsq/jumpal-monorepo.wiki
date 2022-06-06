@@ -13,3 +13,4 @@ Goals for this revamp:
 - add system testcases for frontend
 - firebase unit tests
 - add CICD pipeline for running tests and compiling before deploying to firebase
+- refactor css files to use emotion styled to combine all the view components together
