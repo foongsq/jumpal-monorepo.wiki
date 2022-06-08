@@ -3,6 +3,7 @@ Goals for this revamp:
 - refactor css files to use emotion styled to combine all the view components together
 - abstract out business logic from react components using hooks (to be the controller)
 
+- add a data processing layer with defined schema for input and output of the layer
 - review database schema and design a ui-agnostic model
 - abstract out the use of tables to be cleaner and less duplicate of code
 - abstract out the use of modals also
