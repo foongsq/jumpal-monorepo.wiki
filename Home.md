@@ -13,4 +13,5 @@
 - **MVP:** Jul-Aug 2020 (~2 months)
 - **Revamp 1:** Jun-Aug 2021 (~2 months)
 - **Revamp 2:** Dec 2021 (~2 weeks)
-- **Revamp 3:** Ongoing in 2022
+- **Revamp 3:** Feb and May 2022 (total ~1 month)
+- **Revamp 4:** Jun 2022 (Ongoing)
