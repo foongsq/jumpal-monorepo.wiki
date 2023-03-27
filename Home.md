@@ -5,9 +5,11 @@
 * To build front end: `npm run build`
 * To deploy on firebase: `firebase deploy`
 
-# Infrastructure
-## Technological stack
+# Technological stack
 ![Technological stack](https://github.com/foongsq/Jumpal/blob/281b8aca36b99b8e8fbe04899c8e8fc631390cd9/docs/images/tech_stack.png)
+
+# Architecture
+![IMG_2499BE9C463D-1](https://user-images.githubusercontent.com/65641198/227892732-c0c541fa-5fa5-4484-b959-993b42660289.jpeg)
 
 # Timeline
 - **MVP:** Jul-Aug 2020 (~2 months)
