@@ -16,4 +16,5 @@ Goals for this revamp:
 - [] firebase unit tests
 - [] add CICD pipeline for running tests and compiling before deploying to firebase
 - [] Add UI screen diffing tests for react components
+- [Done] caching of data from previous fetches to improve page performance
 - [Done] Add admin scripts to alter database whenever making changes to API
