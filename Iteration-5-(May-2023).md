@@ -19,6 +19,8 @@
   * Retrospective on what were the inefficiencies and what could be done better
 * Sequence generator
 * Skill list checklist + import
+* Logging/data collection of what users click on
+  * Might require big data management systems
 
 # Some inefficiencies I can think of:
 * Designing and researching as we implement. All the different steps that should be separate are mashed up into 1 big task which makes it daunting, hard to complete and messier after completion. This often led to features being half completed, and taking way longer than it should have taken.
